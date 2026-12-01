@@ -26,12 +26,31 @@ const toHHMM = (date: Date) => {
 
 // POST - Criar novo agendamento (requer conta de cliente logada)
 export async function POST(request: NextRequest) {
+  const response = await createAppointment(request)
+  if (response.ok) return response
+
+  // Quem ficou com a página de agendamento aberta desde antes de uma atualização do
+  // site roda o código antigo, que lê `message` (e não `error`) e mostrava só
+  // "Erro desconhecido". Repetimos o motivo em `message` para ele aparecer lá também.
+  const body = (await response.json().catch(() => ({}))) as { error?: string; message?: string }
+  return NextResponse.json(
+    { ...body, message: body.message || body.error },
+    { status: response.status },
+  )
+}
+
+async function createAppointment(request: NextRequest): Promise<NextResponse> {
   try {
     const authUser = await getAuthUser(request)
 
     if (!authUser) {
       return NextResponse.json(
-        { error: 'É necessário estar logado para agendar. Crie sua conta ou faça login.', needsAuth: true },
+        {
+          error: 'É necessário estar logado para agendar. Crie sua conta ou faça login.',
+          // Só a página antiga lê este campo: ela não tem login, então precisa recarregar.
+          message: 'o site foi atualizado. Recarregue a página e entre na sua conta para agendar.',
+          needsAuth: true,
+        },
         { status: 401 },
       )
     }
