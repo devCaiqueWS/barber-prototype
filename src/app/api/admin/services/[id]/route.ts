@@ -57,9 +57,9 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// PUT - Atualizar serviço (admin)
+// PUT - Atualizar serviço (admin ou barbeiro)
 export async function PUT(request: NextRequest) {
-  if (!(await requireStaff(['ADMIN']))) {
+  if (!(await requireStaff())) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
 
@@ -162,9 +162,9 @@ export async function PUT(request: NextRequest) {
   }
 }
 
-// DELETE - Deletar ou desativar serviço (admin)
+// DELETE - Deletar ou desativar serviço (admin ou barbeiro)
 export async function DELETE(request: NextRequest) {
-  if (!(await requireStaff(['ADMIN']))) {
+  if (!(await requireStaff())) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
 

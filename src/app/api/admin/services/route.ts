@@ -45,9 +45,9 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST - Criar novo serviço (admin)
+// POST - Criar novo serviço (admin ou barbeiro)
 export async function POST(request: NextRequest) {
-  if (!(await requireStaff(['ADMIN']))) {
+  if (!(await requireStaff())) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
 

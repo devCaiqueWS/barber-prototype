@@ -124,9 +124,12 @@ export default function ServicesManagement() {
       
       if (data.success) {
         await fetchServices()
+      } else {
+        alert('Erro: ' + (data.error || 'não foi possível alterar o serviço'))
       }
     } catch (error) {
       console.error('Erro ao alterar status:', error)
+      alert('Erro ao alterar o serviço')
     }
   }
 
