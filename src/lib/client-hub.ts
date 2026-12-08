@@ -1,7 +1,7 @@
 // Regras do Hub do cliente compartilhadas entre as rotas e a tela.
 
 // Antecedência mínima para o próprio cliente cancelar pelo Hub.
-export const CLIENT_CANCEL_MIN_HOURS = 2
+export const CLIENT_CANCEL_MIN_HOURS = 12
 
 // Horário do agendamento como instante absoluto (a barbearia fica em São Paulo,
 // UTC−3 o ano todo desde o fim do horário de verão).

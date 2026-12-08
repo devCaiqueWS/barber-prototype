@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { formatDateBR, formatDateKey } from '@/lib/date'
 import { whatsappLink } from '@/lib/business'
-import { formatClientCode } from '@/lib/client-hub'
+import { CLIENT_CANCEL_MIN_HOURS, formatClientCode } from '@/lib/client-hub'
 import ClientAuthForm, { ClientUser } from '@/components/client/ClientAuthForm'
 import DependentsManager from '@/components/client/DependentsManager'
 
@@ -601,7 +601,8 @@ export default function MinhaContaPage() {
                   </div>
                 )}
                 <p className="mt-3 text-xs text-slate-500">
-                  Agendamentos pagos online são alterados ou cancelados pelo{' '}
+                  Você pode cancelar pelo site até {CLIENT_CANCEL_MIN_HOURS}h antes do horário. Depois disso, e para
+                  agendamentos pagos online, fale com a gente pelo{' '}
                   <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">
                     WhatsApp
                   </a>

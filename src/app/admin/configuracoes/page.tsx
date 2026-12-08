@@ -121,7 +121,7 @@ export default function AdminSettings() {
           appointments: {
             slotDuration: 30,
             advanceBookingDays: 30,
-            cancellationPolicy: 'Cancelamentos devem ser feitos com pelo menos 2 horas de antecedência.',
+            cancellationPolicy: 'Cancelamentos devem ser feitos com pelo menos 12 horas de antecedência.',
             confirmationRequired: true,
             autoConfirmPayment: false
           },
